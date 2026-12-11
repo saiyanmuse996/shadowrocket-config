@@ -6,6 +6,7 @@
 # 想保住模块请用 Stash；本文件两种 App 通用
 # 链接里含订阅地址，别转发给别人
 # tun：loopback-address 10.7.0.1 给 Poki 回环用
+# 2026-12-12 Fix 3：unified-delay/tcp-concurrent/sniffer 照 Kitty 补齐；url-test interval 600、tolerance 100；订阅 6 小时一更、health-check 关；dns 禁 AAAA；tun 一字不动
 mode: rule
 log-level: info
 ipv6: false
@@ -15,8 +16,35 @@ tun:
   enable: true
   loopback-address:
   - 10.7.0.1
+unified-delay: true
+tcp-concurrent: true
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  override-destination: true
+  parse-pure-ip: true
+  skip-domain:
+  - Mijia Cloud
+  - +.push.apple.com
+  - +.apple.com
+  - +.stun.*.*
+  sniff:
+    HTTP:
+      override-destination: true
+      ports:
+      - 80
+      - 8080-8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+    TLS:
+      ports:
+      - 443
+      - 8443
 dns:
   enable: true
+  ipv6: false
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
@@ -69,9 +97,9 @@ proxy-providers:
     type: http
     url: 把你的订阅地址粘贴到这里
     path: ./kitty.yaml
-    interval: 3600
+    interval: 21600
     health-check:
-      enable: true
+      enable: false
       url: http://cp.cloudflare.com/generate_204
       interval: 300
 proxy-groups:
@@ -153,8 +181,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -166,8 +194,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -179,8 +207,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -192,8 +220,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -204,8 +232,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -217,8 +245,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -230,8 +258,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -243,8 +271,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -256,8 +284,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -269,8 +297,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -282,8 +310,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -295,8 +323,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -308,8 +336,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
@@ -321,8 +349,8 @@ proxy-groups:
   url: http://cp.cloudflare.com/generate_204
   expected-status: 204
   timeout: 2000
-  interval: 300
-  tolerance: 50
+  interval: 600
+  tolerance: 100
   lazy: true
   use:
   - kitty
