@@ -1,0 +1,451 @@
+# Clash 配置，由小火箭 v6.3 (lazy_group-perfect.conf) 翻译
+# 节点走订阅 proxy-providers（kitty），App 每小时自动更新，轮换不用重导
+# 导入：Clash Mi -> 我的配置 -> + -> 从链接导入，粘贴给你的那个链接
+# 测速地址、timeout、lazy、DNS（fake-ip）全部照 Kitty 自家配置抄
+# 模块 / MITM 未移植：纯 mihomo 没有 MITM，15 个小火箭模块里只有域名级去广告能保住
+# 想保住模块请用 Stash；本文件两种 App 通用
+# 链接里含订阅地址，别转发给别人
+# tun：loopback-address 10.7.0.1 给 Poki 回环用
+mode: rule
+log-level: info
+ipv6: false
+profile:
+  store-selected: true
+tun:
+  enable: true
+  loopback-address:
+  - 10.7.0.1
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '*.direct'
+  - '*.localhost'
+  - time.*.com
+  - ntp.*.com
+  - time.*.gov
+  - time.*.apple.com
+  - time.windows.com
+  - time.nist.gov
+  - +.pool.ntp.org
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - localhost.ptlogin2.qq.com
+  - '*.cmpassport.com'
+  - '*.mcdn.bilivideo.cn'
+  - '*.battlenet.com.cn'
+  - +.wotgame.cn
+  - +.wggames.cn
+  - +.wowsgame.cn
+  - id6.me
+  - lens.l.google.com
+  - captive.apple.com
+  - connectivitycheck.gstatic.com
+  cache-algorithm: arc
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.cloudflare.com/dns-query#全球加速
+  - https://dns.google/dns-query#全球加速
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    geosite:cn:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: false
+  respect-rules: true
+  use-system-hosts: false
+proxy-providers:
+  kitty:
+    type: http
+    url: 把你的订阅地址粘贴到这里
+    path: ./kitty.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: http://cp.cloudflare.com/generate_204
+      interval: 300
+proxy-groups:
+- name: 全球加速
+  type: select
+  proxies:
+  - 自动选择
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 狮城节点
+  - 美国节点
+  - 英国节点
+  - 韩国节点
+  - 德国节点
+  - 荷兰节点
+  - 马来节点
+- name: 苹果服务
+  type: select
+  proxies:
+  - DIRECT
+  - 自动选择
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 狮城节点
+  - 美国节点
+  - 英国节点
+  - 韩国节点
+  - 德国节点
+  - 荷兰节点
+  - 马来节点
+- name: 哔哩哔哩
+  type: select
+  proxies:
+  - DIRECT
+  - 自动选择
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 狮城节点
+  - 美国节点
+  - 英国节点
+  - 韩国节点
+  - 德国节点
+  - 荷兰节点
+  - 马来节点
+- name: 国际媒体
+  type: select
+  proxies:
+  - 自动选择
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 狮城节点
+  - 美国节点
+  - 英国节点
+  - 韩国节点
+  - 德国节点
+  - 荷兰节点
+  - 马来节点
+- name: 兜底分流
+  type: select
+  proxies:
+  - 自动选择
+  - DIRECT
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 狮城节点
+  - 美国节点
+  - 英国节点
+  - 韩国节点
+  - 德国节点
+  - 荷兰节点
+  - 马来节点
+- name: 德国节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Germany
+- name: 荷兰节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Netherlands
+- name: 马来节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Malaysia
+- name: 自动选择
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网|网易|墨鱼
+- name: 香港节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Hong Kong
+- name: 台湾节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Taiwan
+- name: 日本节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Japan
+- name: 狮城节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Singapore
+- name: 美国节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)United States
+- name: AI
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)(Netherlands|Japan 0[1234]|Korea 01|Singapore 0[234]|Taiwan 03|United States 0[12])
+- name: 英国节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)United Kingdom
+- name: 韩国节点
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Korea
+- name: Krak
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)United Kingdom
+- name: Bybit
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  expected-status: 204
+  timeout: 2000
+  interval: 300
+  tolerance: 50
+  lazy: true
+  use:
+  - kitty
+  include-all: true
+  exclude-filter: 剩余流量|下次重置|套餐到期|官网
+  filter: (?i)Korea
+rule-providers:
+  category-ai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/category-ai-!cn.list
+    path: ./rules/category-ai-!cn.list
+    interval: 86400
+  advertising:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite.list
+    path: ./rules/AdvertisingLite.list
+    interval: 86400
+  banprogramad:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/BanProgramAD.yaml
+    path: ./rules/BanProgramAD.yaml
+    interval: 86400
+  tiktok:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
+    path: ./rules/TikTok.list
+    interval: 86400
+  globalmedia:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia.list
+    path: ./rules/GlobalMedia.list
+    interval: 86400
+  bilibili:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.list
+    path: ./rules/BiliBili.list
+    interval: 86400
+  apple-clean:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/saiyanmuse996/shadowrocket-config/main/clash-apple-clean.list
+    path: ./rules/clash-apple-clean.list
+    interval: 86400
+  proxygfwlist:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+    path: ./rules/ProxyGFWlist.list
+    interval: 86400
+  china-clean:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/saiyanmuse996/shadowrocket-config/main/clash-china-clean.list
+    path: ./rules/clash-china-clean.list
+    interval: 86400
+rules:
+- DOMAIN-SUFFIX,krak.app,Krak
+- DOMAIN-SUFFIX,kraken.com,Krak
+- DOMAIN-SUFFIX,bybit.com,Bybit
+- DOMAIN-SUFFIX,deepseek.com,DIRECT
+- DOMAIN-SUFFIX,douyin.com,DIRECT
+- DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
+- DOMAIN-SUFFIX,snssdk.com,DIRECT
+- DOMAIN-SUFFIX,isnssdk.com,DIRECT
+- DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+- DOMAIN-SUFFIX,gtimg.com,DIRECT
+- DOMAIN-SUFFIX,wx.qq.com,DIRECT
+- DOMAIN-SUFFIX,feishucdn.com,DIRECT
+- DOMAIN-SUFFIX,xhscdn.com,DIRECT
+- DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+- DOMAIN-SUFFIX,weibo.cn,DIRECT
+- DOMAIN-SUFFIX,alicdn.com,DIRECT
+- DOMAIN-SUFFIX,mifile.cn,DIRECT
+- DOMAIN-SUFFIX,feishu.cn,DIRECT
+- DOMAIN-SUFFIX,byte-test.com,DIRECT
+- DOMAIN-SUFFIX,ip138.com,DIRECT
+- DOMAIN-SUFFIX,bilibili.com,DIRECT
+- DOMAIN-SUFFIX,hdslb.com,DIRECT
+- DOMAIN-SUFFIX,jd.com,DIRECT
+- DOMAIN-SUFFIX,jdcdn.com,DIRECT
+- DOMAIN-SUFFIX,bijiago.com,DIRECT
+- DOMAIN-SUFFIX,baidu.com,DIRECT
+- DOMAIN-SUFFIX,bdstatic.com,DIRECT
+- DOMAIN-SUFFIX,doh.pub,DIRECT
+- DOMAIN-SUFFIX,dns.alidns.com,DIRECT
+- DOMAIN-SUFFIX,anthropic.com,AI
+- DOMAIN-SUFFIX,claude.ai,AI
+- DOMAIN-SUFFIX,chatgpt.com,AI
+- DOMAIN-SUFFIX,openai.com,AI
+- DOMAIN-SUFFIX,sora.com,AI
+- DOMAIN-SUFFIX,grok.com,AI
+- DOMAIN-SUFFIX,perplexity.ai,AI
+- DOMAIN-SUFFIX,midjourney.com,AI
+- DOMAIN-SUFFIX,mistral.ai,AI
+- RULE-SET,category-ai,AI
+- AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP)),REJECT
+- AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,UDP)),REJECT
+- DOMAIN,gs-loc.apple.com,REJECT
+- DOMAIN,gs-loc-cn.apple.com,REJECT
+- RULE-SET,advertising,REJECT
+- RULE-SET,banprogramad,REJECT
+- DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
+- DOMAIN-SUFFIX,pagead2.googlesyndication.com,REJECT
+- RULE-SET,tiktok,全球加速
+- RULE-SET,globalmedia,国际媒体
+- RULE-SET,bilibili,哔哩哔哩
+- RULE-SET,apple-clean,苹果服务
+- RULE-SET,proxygfwlist,全球加速
+- RULE-SET,china-clean,DIRECT
+- GEOIP,CN,DIRECT,no-resolve
+- MATCH,兜底分流
